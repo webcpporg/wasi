@@ -67,7 +67,7 @@ bindings are generated: <<wasi-build-by-hand>> shows the commands.
 [#wasi-requirements]
 === Requirements
 
-* *A {cpp}20 compiler for WebAssembly:* wasi-sdk 34, whose Clang builds
+* *A {cpp}23 compiler for WebAssembly:* wasi-sdk 34, whose Clang builds
   wasm32-wasip2 and wasm32-wasip3. The entry point compiles for those two
   targets alone; the response compiles everywhere, natively too.
 * *wit-bindgen's C generator,* 0.62.0 measured, and the `wasi:http` WIT of

@@ -44,7 +44,7 @@ p2)
 
 "$WASI_SDK/bin/clang" --target=wasm32-wasip2 \
     -c gen/webcpp_wasi_http.c -o gen/webcpp_wasi_http.o -Igen
-"$WASI_SDK/bin/clang++" --target=wasm32-wasip2 -std=c++20 \
+"$WASI_SDK/bin/clang++" --target=wasm32-wasip2 -std=c++23 \
     -fwasm-exceptions -mllvm -wasm-use-legacy-eh=false \
     -mexec-model=reactor -DWEBCPP_WASI_HTTP_P2 -I"$WASI/include" -Igen \
     main.cpp gen/webcpp_wasi_http.o gen/webcpp_wasi_http_component_type.o \
@@ -58,7 +58,7 @@ p3)
 
 "$WASI_SDK/bin/clang" --target=wasm32-wasip3 -pthread \
     -c gen/webcpp_wasi_http.c -o gen/webcpp_wasi_http.o -Igen
-"$WASI_SDK/bin/clang++" --target=wasm32-wasip3 -std=c++20 \
+"$WASI_SDK/bin/clang++" --target=wasm32-wasip3 -std=c++23 \
     -fwasm-exceptions -mllvm -wasm-use-legacy-eh=false \
     -mexec-model=reactor -DWEBCPP_WASI_HTTP_P3 -I"$WASI/include" -Igen \
     main.cpp gen/webcpp_wasi_http.o gen/webcpp_wasi_http_component_type.o \
