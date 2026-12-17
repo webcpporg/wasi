@@ -17,7 +17,7 @@
 
 #ifdef __wasip3__
 #include <wasi/wasip3.h>  // lint-world: wasi-sdk's standard CLI stream bindings
-#elif defined(__wasip2__)
+#elifdef __wasip2__
 #include <wasi/wasip2.h>  // lint-world: wasi-sdk's standard CLI stream bindings
 #elif !defined(__MRDOCS__) && !defined(WEBCPP_WASI_HTTP_P2) && !defined(WEBCPP_WASI_HTTP_P3)
 #error "webcpp::wasi::stdio_channel requires WASIp2 or WASIp3"
