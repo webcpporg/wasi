@@ -1,6 +1,6 @@
 # wasi
 
-wasi is a header-only helper for C++20 programs built as WebAssembly
+wasi is a header-only helper for C++23 programs built as WebAssembly
 components, one of the libraries of
 [webcpp](https://github.com/webcpporg/webcpp). Its first part,
 `webcpp::wasi::http`, is an HTTP handler. You write one function, the main,
@@ -16,7 +16,7 @@ request, calls your main and writes the answer back. It covers WASI 0.2
 | `<webcpp/wasi/http/response.hpp>` | only the response, for code that needs no ABI; it also compiles natively |
 | `<webcpp/wasi/config.hpp>` | `WEBCPP_WASI_NO_EXCEPTIONS`, defined without exceptions, by `WEBCPP_NO_EXCEPTIONS` or by your build; every header includes it first, and it compiles natively too |
 
-Requirements: C++20, wasi-sdk 34, wit-bindgen's C generator (0.62.0
+Requirements: C++23, wasi-sdk 34, wit-bindgen's C generator (0.62.0
 measured), the `wasi:http` WIT of your target, and a host such as wasmtime
 (50.0.1 measured). The headers include only the standard library and the
 bindings wit-bindgen writes. The helper needs neither exceptions nor RTTI
@@ -90,7 +90,7 @@ repository's:
 
 "$WASI_SDK/bin/clang" --target=wasm32-wasip2 \
     -c gen/webcpp_wasi_http.c -o gen/webcpp_wasi_http.o -Igen
-"$WASI_SDK/bin/clang++" --target=wasm32-wasip2 -std=c++20 \
+"$WASI_SDK/bin/clang++" --target=wasm32-wasip2 -std=c++23 \
     -fwasm-exceptions -mllvm -wasm-use-legacy-eh=false \
     -mexec-model=reactor -DWEBCPP_WASI_HTTP_P2 -I"$WASI/include" -Igen \
     main.cpp gen/webcpp_wasi_http.o gen/webcpp_wasi_http_component_type.o \

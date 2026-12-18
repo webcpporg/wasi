@@ -183,7 +183,8 @@ it.
 [#wasi-testing-tools]
 === The tools a machine needs
 
-A WASI build needs, besides b2 and Boost 1.92:
+The b2 build uses Boost 1.93 headers and matching Boost.Charconv sources
+for the Boost.JSON examples (<<wasi-boost-json>>). It also needs these tools:
 
 [cols="1,3",options="header"]
 |===

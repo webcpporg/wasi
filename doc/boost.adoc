@@ -142,8 +142,9 @@ program, from the translation unit that includes `<boost/json/src.hpp>`.
 webcpp builds that translation unit as the static library
 `/webcpp//boost_json`, once for each variant and target, so that the
 program's own features, such as `<exception-handling>off`, reach it; a
-program links it with `<library>/webcpp//boost_json`, and needs no compiled
-Boost library. wasi's two programs of this chapter do so:
+program links it with `<library>/webcpp//boost_json`. Since Boost 1.93 its
+serializer uses Boost.Charconv. The same target builds and links Charconv
+from matching Boost sources. wasi's two programs of this chapter use it:
 
 [listing]
 ----
@@ -232,9 +233,8 @@ include::{examples}/boost_json_http.expected[]
 [#wasi-boost-unsupported]
 === What does not build
 
-Boost.Asio 1.92 does not compile for wasm32-wasip2 or wasm32-wasip3 with
+Boost.Asio 1.93 does not compile for wasm32-wasip2 or wasm32-wasip3 with
 wasi-sdk 34: wasi-libc defines no `ESHUTDOWN` and no `::pause`, and its
-`signal.h` stops with `#error`. It was measured when webcpp's first library,
-xactor, was ported: its Asio driver is built natively alone, and xactor
+`signal.h` stops with `#error`. xactor builds its Asio driver natively alone and
 records why in its example Jamfile and on
 link:{webcpp-libs}/xactor/{webcpp-page}#xactor-drivers-asio[its page].

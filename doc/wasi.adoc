@@ -12,7 +12,7 @@
 :example-caption!:
 :attribute-missing: warn
 
-wasi is a header-only helper for {cpp}20 programs built as WebAssembly
+wasi is a header-only helper for {cpp}23 programs built as WebAssembly
 components on WASI, one of the libraries of
 https://github.com/webcpporg/webcpp[webcpp]. Its first part,
 `webcpp::wasi::http`, is an HTTP handler: a program writes one function, its

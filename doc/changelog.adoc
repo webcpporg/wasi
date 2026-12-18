@@ -16,6 +16,7 @@ of every version are on webcpp's index page.
 === Unreleased
 
 // tag::unreleased[]
+* *Breaking change:* Changed standalone WASI headers to require {cpp}23 or newer.
 // end::unreleased[]
 
 [#wasi-changelog-0-1-0]

@@ -13,6 +13,12 @@
 #ifndef WEBCPP_WASI_CONFIG_HPP
 #define WEBCPP_WASI_CONFIG_HPP
 
+// The standalone headers have no Boost.Config dependency. Accept compilers
+// that report a draft C++23 value, including MSVC through _MSVC_LANG.
+#if __cplusplus <= 202002L && (!defined(_MSVC_LANG) || _MSVC_LANG <= 202002L)
+#error "webcpp requires C++23 or newer"
+#endif
+
 // MrDocs parses wasi as a build with exceptions does, where the macro is not
 // defined: this definition, undone at once, is the one the reference lists, and
 // the parse goes on with every API that throws in it.
